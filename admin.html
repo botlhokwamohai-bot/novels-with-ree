@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Author Dashboard | Novels With Ree</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100f0d;color:#f8f1df;font-family:Arial,sans-serif}
+header{padding:25px 20px;background:#191713;border-bottom:1px solid #b9974b}
+header h1{color:#d6b45b;margin:0;font-size:25px}
+header p{color:#c8c0ae;margin:8px 0 0}
+main{max-width:950px;margin:auto;padding:25px 18px}
+h2{color:#e2c36f}
+.notice{background:#292319;border:1px solid #8b713b;padding:14px;border-radius:10px;color:#f3dfaa;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
+.stat,.panel{background:#1d1b17;padding:18px;border:1px solid #393126;border-radius:12px}
+.stat strong{display:block;font-size:27px;color:#e3c16b;margin-top:8px}
+label{display:block;margin:15px 0 7px;color:#e7d7ac}
+input,textarea,select{width:100%;padding:13px;border-radius:7px;border:1px solid #665638;background:#11100e;color:white;font-size:15px}
+textarea{min-height:100px;resize:vertical}
+button{padding:12px 17px;border:0;border-radius:7px;background:#d2ae57;color:#17130a;font-weight:bold;margin-top:15px}
+.book{padding:13px 0;border-bottom:1px solid #393126}
+.book small{color:#c5bba6}
+footer{text-align:center;padding:25px;color:#a99f8b}
+@media(min-width:650px){.stats{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>Novels With Ree</h1>
+<p>Author Dashboard · Welcome, Author</p>
+</header>
+<main>
+<div class="notice">
+<strong>Dashboard preview</strong><br>
+This is a design preview. Login protection, real PDF uploads and publishing are not connected yet. Do not upload private files here.
+</div>
+
+<h2>Dashboard Overview</h2>
+<div class="stats">
+<div class="stat">Total Novels<strong>4</strong></div>
+<div class="stat">Published<strong>2</strong></div>
+<div class="stat">Upcoming<strong>2</strong></div>
+</div>
+
+<section class="panel">
+<h2>Your Novel Collection</h2>
+<div class="book"><strong>Best Friends or Lovers</strong><br><small>Seasons 1 & 2 · Published</small></div>
+<div class="book"><strong>Siblings</strong><br><small>Season 1 · Published</small></div>
+<div class="book"><strong>My Journey to Loveville</strong><br><small>Upcoming · February 2027</small></div>
+<div class="book"><strong>A Deal Written in Blood</strong><br><small>Upcoming</small></div>
+</section>
+
+<section class="panel" style="margin-top:22px">
+<h2>Add a New Novel</h2>
+<form id="novelForm">
+<label for="title">Novel title</label>
+<input id="title" placeholder="Enter your novel title" required>
+
+<label for="description">Novel description</label>
+<textarea id="description" placeholder="Write a short description"></textarea>
+
+<label for="season">Season</label>
+<input id="season" placeholder="e.g. Season 1">
+
+<label for="pdf">Choose PDF (preview only)</label>
+<input id="pdf" type="file" accept=".pdf,application/pdf">
+
+<button type="submit">Preview Novel</button>
+</form>
+<div id="preview" aria-live="polite"></div>
+</section>
+</main>
+<footer>© 2026 Novels With Ree · Created by the Author</footer>
+<script>
+document.getElementById("novelForm").addEventListener("submit",function(e){
+e.preventDefault();
+const title=document.getElementById("title").value;
+const description=document.getElementById("description").value;
+const season=document.getElementById("season").value;
+const file=document.getElementById("pdf").files[0];
+document.getElementById("preview").innerHTML=
+"<div class='book'><strong>"+escapeText(title)+"</strong><br><small>"+escapeText(season)+"</small><p>"+escapeText(description)+"</p><small>"+(file?escapeText(file.name):"No PDF selected")+"</small></div>";
+});
+function escapeText(value){
+return value.replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+});
+}
+</script>
+</body>
+</html>
